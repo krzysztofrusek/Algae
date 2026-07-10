@@ -8,6 +8,12 @@ Below one can see what happens to the AR coefficient posterior estimated from 5 
 ![Posterior](/rc/posterior_c.svg)
 
 For more information check our [demo](examples/Demo.ipynb) notebook.
+For fully Bayesian inference with NUTS (instead of variational inference) and
+convergence diagnostics, see [examples/mcmc_demo.py](examples/mcmc_demo.py):
+
+```shell
+uv run python examples/mcmc_demo.py
+```
 
 ## Getting started
 

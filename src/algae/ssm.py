@@ -207,7 +207,13 @@ class TimeSeriesPredictor:
         self.posterior = build_fn(*optimized_params)
         return losses
 
-    def _pinned(self):
+    def pinned_distribution(self):
+        """Joint distribution over parameters, pinned at the observed series.
+
+        The unpinned event parts follow ``self.model().parameters`` order;
+        ``unnormalized_log_prob`` accepts them positionally.  This is the
+        inference target used by :meth:`fit` and is equally suited for MCMC.
+        """
         model = self.model()
         return model.joint_distribution(
             observed_time_series=self.train_ts[..., np.newaxis])
@@ -218,7 +224,7 @@ class TimeSeriesPredictor:
             seed: jax.Array | None = None):
         """Runs stochastic variational inference; returns the ELBO loss curve."""
         seed = _default_seed() if seed is None else seed
-        return self._fit(self._pinned(), num_variational_steps, learning_rate,
+        return self._fit(self.pinned_distribution(), num_variational_steps, learning_rate,
                          seed)
 
     def parameter_samples(self, num_samples: int, seed: jax.Array):
@@ -249,7 +255,7 @@ class AggregatedPredictor(TimeSeriesPredictor):
     def train_ts2(self) -> np.ndarray:
         return np.asarray(self.ts2)
 
-    def _pinned(self):
+    def pinned_distribution(self):
         model = self.model()
         num_fine = self.train_ts.shape[0]
         num_coarse = self.train_ts2.shape[0]

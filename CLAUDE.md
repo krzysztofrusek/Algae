@@ -46,6 +46,10 @@ Environment is managed with uv:
   comparison against a hand-derived MVN. If you touch the aggregation math, these are the guardrails.
 - `examples/Demo.ipynb` — self-contained reproduction of the research result (fine-only vs. fine+coarse AR(1)
   coefficient posterior); saves the README figure to `../rc/posterior_c.svg` when executed.
+- `examples/mcmc_demo.py` — same AR(1) setup inferred with NUTS (`tfp.mcmc`, transformed kernel + dual-averaging
+  step size adaptation, 4 chains) instead of VI. Prints R-hat/ESS/divergence diagnostics and saves
+  `examples/mcmc_trace.svg` and `examples/mcmc_posterior.svg`. It consumes `pinned_distribution()` — the same
+  inference target `fit()` uses — so it doubles as an end-to-end check of the model construction.
 
 ## Conventions
 
